@@ -175,53 +175,25 @@
         <h2 class="section-title">3 Produk<br>Terbaik Kami</h2>
         
         <div class="products-grid">
-            <!-- Product 1 -->
-            <div class="product-card">
-                <div class="image-card product-card-image">
-                    <img src="{{ asset('images/toko/foto1.jpg') }}" alt="Gethuk Goreng" class="product-image">
-                </div>
-                <div class="product-info">
-                    <div class="product-category">Makanan Tradisional</div>
-                    <h3 class="product-name">Gethuk Goreng Sokaraja</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
-                        <span class="rating-count">(4.9/5.0) 1.2k+ rating</span>
+            @foreach($topProducts as $product)
+                <a href="{{ route('product.show', $product->id) }}" class="product-card">
+                    <div class="image-card product-card-image">
+                        @if($product->image)
+                            <img src="/{{ $product->image }}" alt="{{ $product->name }}" class="product-image">
+                        @else
+                            <img src="https://placehold.co/400x300/CD853F/white?text={{ urlencode($product->name) }}" alt="{{ $product->name }}" class="product-image">
+                        @endif
                     </div>
-                    <div class="product-price">Rp27.000</div>
-                </div>
-            </div>
-            
-            <!-- Product 2 -->
-            <div class="product-card">
-                <div class="image-card product-card-image">
-                    <img src="{{ asset('images/toko/foto2.jpg') }}" alt="Mendoan" class="product-image">
-                </div>
-                <div class="product-info">
-                    <div class="product-category">Makanan Tradisional</div>
-                    <h3 class="product-name">Mendoan Banyumas</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
-                        <span class="rating-count">(4.8/5.0) 980+ rating</span>
+                    <div class="product-info">
+                        <div class="product-category">Makanan Tradisional</div>
+                        <h3 class="product-name">{{ $product->name }}</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <div class="product-price">Rp{{ number_format($product->price,0,',','.') }}</div>
                     </div>
-                    <div class="product-price">Rp44.500</div>
-                </div>
-            </div>
-            
-            <!-- Product 3 -->
-            <div class="product-card">
-                <div class="image-card product-card-image">
-                    <img src="https://placehold.co/400x300/CD853F/white?text=Kripik+Tempe" alt="Kripik Tempe" class="product-image">
-                </div>
-                <div class="product-info">
-                    <div class="product-category">Makanan Tradisional</div>
-                    <h3 class="product-name">Kripik Tempe Banyumas</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
-                        <span class="rating-count">(4.7/5.0) 850+ rating</span>
-                    </div>
-                    <div class="product-price">Rp32.000</div>
-                </div>
-            </div>
+                </a>
+            @endforeach
         </div>
     </div>
 </section>
@@ -233,53 +205,20 @@
         <h2 class="section-title">Buah tangan khas Banyumas</h2>
         
         <div class="products-grid-4">
-            <!-- Product 1 -->
-            <div class="product-card-small">
-                <img src="https://placehold.co/300x250/FFD700/333?text=Keripik+Kulit" alt="Keripik Kulit" class="product-image">
-                <div class="product-info">
-                    <h3 class="product-name">Keripik Kuan-Kreek 380 gram</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
+            @forelse($products as $product)
+                <a href="{{ route('product.show', $product->id) }}" class="product-card-small">
+                    <img src="https://placehold.co/300x250/FFD700/333?text={{ urlencode($product->name) }}" alt="{{ $product->name }}" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">{{ $product->name }}</h3>
+                        <div class="product-rating">
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <div class="product-price">Rp{{ number_format($product->price,0,',','.') }}</div>
                     </div>
-                    <div class="product-price">Rp66.900</div>
-                </div>
-            </div>
-            
-            <!-- Product 2 -->
-            <div class="product-card-small">
-                <img src="https://placehold.co/300x250/FF6347/white?text=Singkong+Balado" alt="Singkong Balado" class="product-image">
-                <div class="product-info">
-                    <h3 class="product-name">Keripik Singkong Balado Ku...</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
-                    </div>
-                    <div class="product-price">Rp26.900</div>
-                </div>
-            </div>
-            
-            <!-- Product 3 -->
-            <div class="product-card-small">
-                <img src="https://placehold.co/300x250/DC143C/white?text=Cairan+Snack" alt="Cairan Snack" class="product-image">
-                <div class="product-info">
-                    <h3 class="product-name">Keripik Cairan Snack Kalijonjo</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
-                    </div>
-                    <div class="product-price">Rp23.900</div>
-                </div>
-            </div>
-            
-            <!-- Product 4 -->
-            <div class="product-card-small">
-                <img src="https://placehold.co/300x250/B22222/white?text=Tahu+Snack" alt="Tahu Snack" class="product-image">
-                <div class="product-info">
-                    <h3 class="product-name">Shi Tahu Snack Kalijonjo</h3>
-                    <div class="product-rating">
-                        <span class="stars">★★★★★</span>
-                    </div>
-                    <div class="product-price">Rp13.500</div>
-                </div>
-            </div>
+                </a>
+            @empty
+                <div>Tidak ada produk tersedia.</div>
+            @endforelse
         </div>
         
         <!-- Pagination -->

@@ -13,6 +13,6 @@
             <li><a href="#kontak">Kontak</a></li>
         </ul>
         
-        <a href="#" class="btn-login">Log In</a>
+        <a href="{{ route('admin.login') }}" class="btn-login">Log In</a>
     </div>
 </nav>

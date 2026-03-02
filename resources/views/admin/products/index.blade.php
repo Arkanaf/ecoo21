@@ -3,9 +3,12 @@
 @section('title','Products')
 
 @section('content')
-    <div style="display:flex;justify-content:space-between;align-items:center">
-        <h3>Products</h3>
-        <a href="{{ route('admin.products.create') }}" class="btn">Add Product</a>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+            <a href="{{ route('admin.products.index') }}" class="btn" style="background:{{ empty($filterBest) ? '#3b82f6' : '#e5e7eb' }};color:{{ empty($filterBest) ? 'white' : '#1f2937' }}">All Products</a>
+            <a href="{{ route('admin.products.index', ['best'=>1]) }}" class="btn" style="background:{{ $filterBest ? '#3b82f6' : '#e5e7eb' }};color:{{ $filterBest ? 'white' : '#1f2937' }}">Best Products</a>
+        </div>
+        <a href="{{ route('admin.products.create', $filterBest ? ['best'=>1] : []) }}" class="btn">Add Product</a>
     </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:16px">

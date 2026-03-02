@@ -46,22 +46,4 @@
             </div>
         </div>
     </div>
-
-    <div class="dashboard-actions">
-        <a href="{{ route('admin.products.index') }}" class="action-btn">
-            <span>📋</span>
-            <div>
-                <h4>Kelola Produk</h4>
-                <p>Tambah, edit, atau hapus produk</p>
-            </div>
-        </a>
-
-        <a href="{{ route('admin.logout') }}" class="action-btn logout" onclick="return confirm('Yakin ingin logout?')">
-            <span>🚪</span>
-            <div>
-                <h4>Logout</h4>
-                <p>Keluar dari panel admin</p>
-            </div>
-        </a>
-    </div>
 @endsection

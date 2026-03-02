@@ -14,5 +14,10 @@ class Product extends Model
         'price',
         'description',
         'image',
+        'is_best',
+    ];
+
+    protected $casts = [
+        'is_best' => 'boolean',
     ];
 }

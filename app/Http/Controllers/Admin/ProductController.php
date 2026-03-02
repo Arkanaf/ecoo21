@@ -8,10 +8,15 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::orderBy('created_at','desc')->paginate(20);
-        return view('admin.products.index', compact('products'));
+        $query = Product::query();
+        $filterBest = $request->query('best');
+        if ($filterBest) {
+            $query->where('is_best', true);
+        }
+        $products = $query->orderBy('created_at','desc')->paginate(20)->appends(['best'=>$filterBest]);
+        return view('admin.products.index', compact('products', 'filterBest'));
     }
 
     public function create()
@@ -26,7 +31,9 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
+            'is_best' => 'sometimes|boolean',
         ]);
+        $data['is_best'] = $request->has('is_best') && $request->is_best;
         if ($request->hasFile('image')) {
             $file = $request->file('image');
             $filename = time() . '_' . preg_replace('/[^A-Za-z0-9\-\.]/', '_', $file->getClientOriginalName());
@@ -50,7 +57,9 @@ class ProductController extends Controller
             'price' => 'required|numeric',
             'description' => 'nullable|string',
             'image' => 'nullable|image|max:2048',
+            'is_best' => 'sometimes|boolean',
         ]);
+        $data['is_best'] = $request->has('is_best') && $request->is_best;
         if ($request->hasFile('image')) {
             // remove old
             if ($product->image && file_exists(public_path($product->image))) {

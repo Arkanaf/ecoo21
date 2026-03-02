@@ -207,7 +207,11 @@
         <div class="products-grid-4">
             @forelse($products as $product)
                 <a href="{{ route('product.show', $product->id) }}" class="product-card-small">
-                    <img src="https://placehold.co/300x250/FFD700/333?text={{ urlencode($product->name) }}" alt="{{ $product->name }}" class="product-image">
+                    @if($product->image)
+                        <img src="/{{ $product->image }}" alt="{{ $product->name }}" class="product-image">
+                    @else
+                        <img src="https://placehold.co/300x250/FFD700/333?text={{ urlencode($product->name) }}" alt="{{ $product->name }}" class="product-image">
+                    @endif
                     <div class="product-info">
                         <h3 class="product-name">{{ $product->name }}</h3>
                         <div class="product-rating">

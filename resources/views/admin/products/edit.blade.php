@@ -25,6 +25,9 @@
             @endif
             <input type="file" name="image" accept="image/*">
         </div>
+        <div style="margin-bottom:10px">
+            <label><input type="checkbox" name="is_best" value="1" {{ old('is_best', $product->is_best) ? 'checked' : '' }}> Mark as Best Product</label>
+        </div>
         <button class="btn" type="submit">Update</button>
     </form>
 @endsection

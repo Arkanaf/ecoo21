@@ -14,53 +14,123 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: #f3f4f6;
             min-height: 100vh;
-            padding: 20px;
+            padding: 0;
+            color: #1f2937;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #1f2937;
+            color: #fff;
+            padding: 24px 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-brand {
+            padding: 0 20px 24px;
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: #d1d5db;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border-left-color: #fbbf24;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(251,191,36,0.1);
+            color: #fbbf24;
+            border-left-color: #fbbf24;
+        }
+
+        .sidebar-menu a span {
+            font-size: 18px;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            width: calc(100% - 260px);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.3s ease;
         }
 
         .admin-wrap {
-            max-width: 1300px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.98);
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            overflow: hidden;
+            max-width: 100%;
+            margin: 0;
+            background: transparent;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: visible;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 30px 40px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            padding: 20px 30px;
+            background: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+            color: #1f2937;
         }
 
         .topbar h2 {
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 24px;
+            font-weight: 600;
         }
 
         .topbar form button {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            padding: 10px 20px;
-            border: 2px solid white;
-            border-radius: 50px;
+            background: #fbbf24;
+            color: #1f2937;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: background 0.2s;
         }
 
         .topbar form button:hover {
-            background: white;
-            color: #667eea;
-            transform: translateY(-2px);
+            background: #f59e0b;
         }
 
         .admin-content {
-            padding: 40px;
+            padding: 30px;
+            background: #f3f4f6;
+            flex: 1;
         }
 
         .success-message {
@@ -88,115 +158,115 @@
         /* Dashboard Styling */
         .dashboard-header {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 40px;
+            margin-bottom: 24px;
+            gap: 12px;
         }
 
         .dashboard-header h2 {
-            font-size: 32px;
-            font-weight: 800;
+            font-size: 28px;
+            font-weight: 700;
             color: #1f2937;
-            margin-bottom: 8px;
+            margin-bottom: 0;
         }
 
         .breadcrumb {
-            color: #9ca3af;
-            font-size: 14px;
+            color: #6b7280;
+            font-size: 13px;
+            margin-top: 4px;
         }
 
         .btn-primary-admin {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 12px 28px;
-            border-radius: 50px;
+            gap: 6px;
+            background: #fbbf24;
+            color: #1f2937;
+            padding: 10px 24px;
+            border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: background 0.2s;
             border: none;
             cursor: pointer;
-            font-size: 15px;
+            font-size: 14px;
         }
 
         .btn-primary-admin:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            background: #f59e0b;
         }
 
         .dashboard-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-            margin-bottom: 40px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 32px;
         }
 
         .stat-card-admin {
-            padding: 25px;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
             display: flex;
-            align-items: flex-start;
-            gap: 20px;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s;
+            border: 1px solid #e5e7eb;
         }
 
         .stat-card-admin:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .stat-icon {
-            font-size: 42px;
-            min-width: 60px;
+            font-size: 32px;
+            min-width: 48px;
             text-align: center;
         }
 
         .stat-content h3 {
-            font-size: 14px;
-            color: #9ca3af;
-            font-weight: 500;
-            margin-bottom: 8px;
+            font-size: 13px;
+            color: #6b7280;
+            font-weight: 600;
+            margin-bottom: 4px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         .stat-number {
-            font-size: 32px;
+            font-size: 28px;
             font-weight: 700;
-            color: #667eea;
+            color: #111827;
             margin: 0;
         }
 
         .dashboard-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
         }
 
         .action-btn {
             display: flex;
             align-items: center;
-            gap: 20px;
-            padding: 25px;
-            background: white;
-            border-radius: 16px;
+            gap: 16px;
+            padding: 18px 22px;
+            background: #ffffff;
+            border-radius: 12px;
             text-decoration: none;
-            color: inherit;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
+            color: #1f2937;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e5e7eb;
         }
 
         .action-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
-            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
 
         .action-btn span {
@@ -284,26 +354,56 @@
     </style>
 </head>
 <body>
-    <div class="admin-wrap">
-        <div class="topbar">
-            <h2>🏪 Galeri Eco 21 Admin</h2>
-            <div>
-                @auth
-                    <form method="POST" action="{{ route('admin.logout') }}" style="display:inline">
-                        @csrf
-                        <button type="submit">Logout</button>
-                    </form>
-                @endauth
+    <aside class="sidebar">
+        <div class="sidebar-brand">🏪 Eco 21</div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="{{ route('admin.dashboard') }}" class="@if(Route::currentRouteName() == 'admin.dashboard') active @endif">
+                    <span>📊</span>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.products.index') }}" class="@if(Route::currentRouteName() == 'admin.products.index') active @endif">
+                    <span>📦</span>
+                    <span>Produk</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="main-content">
+        <div class="admin-wrap">
+            <div class="topbar">
+                <h2>🏪 Galeri Eco 21 Admin</h2>
+                <div>
+                    @auth
+                        <form method="POST" action="{{ route('admin.logout') }}" style="display:inline">
+                            @csrf
+                            <button type="submit">Logout</button>
+                        </form>
+                    @endauth
+                </div>
+            </div>
+
+            <div class="admin-content">
+                @if(session('success'))
+                    <div class="success-message">✓ {{ session('success') }}</div>
+                @endif
+
+                @yield('content')
             </div>
         </div>
-
-        <div class="admin-content">
-            @if(session('success'))
-                <div class="success-message">✓ {{ session('success') }}</div>
-            @endif
-
-            @yield('content')
-        </div>
     </div>
-</body>
+<script>
+            // fade main content when navigating sidebar links
+            document.querySelectorAll('.sidebar-menu a').forEach(link=>{
+                link.addEventListener('click',function(e){
+                    // allow default then fade
+                    document.querySelector('.main-content').style.opacity = '0';
+                    setTimeout(()=>{ document.querySelector('.main-content').style.opacity='1'; },300);
+                });
+            });
+        </script>
+    </body>
 </html>

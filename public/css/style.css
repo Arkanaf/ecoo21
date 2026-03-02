@@ -19,12 +19,12 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: #333;
-    min-height: 100vh;
-    /* Continuous page-wide gradient: stretches with document height for smooth transitions */
-    background: linear-gradient(180deg, var(--g-yellow-light) 0%, var(--g-yellow) 30%, #f59e0b 60%, var(--g-red) 100%);
-    background-attachment: scroll;
+    min-height: 100%;
+    /* Smooth continuous gradient that covers entire viewport */
+    background: linear-gradient(to bottom, var(--g-yellow-light) 0%, var(--g-yellow) 20%, #f59e0b 50%, var(--g-red) 100%);
+    background-attachment: fixed;
     background-repeat: no-repeat;
-    background-size: auto;
+    background-size: 100% 100%;
 }
 
 .container {
@@ -108,7 +108,7 @@ body {
 
 /* Hero Section */
 .hero {
-    background: linear-gradient(180deg, #fff7c2 0%, #fef3c7 85%, #fed7aa 100%);
+    background: linear-gradient(180deg, #F7F7F7 0%, #FBDF97 100%);
     padding: 100px 0;
     position: relative;
 }
@@ -347,12 +347,12 @@ body {
 }
 
 .feature-icon.green {
-    background: #d1fae5;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
     color: #059669;
 }
 
 .feature-icon.yellow {
-    background: #fef3c7;
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
     color: #d97706;
 }
 
@@ -403,6 +403,162 @@ body {
     gap: 60px;
     align-items: center;
 }
+
+/* Product Detail Page */
+.product-page {
+    min-height: 100vh;
+    background: #f3f4f6;
+    padding: 80px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.back-link {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: linear-gradient(90deg,#7c3aed,#a78bfa);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 28px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 0;
+    max-width: 1100px;
+    width: 100%;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.product-image-wrapper {
+    flex: 0 0 auto;
+    width: 40%;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border-radius: 24px 0 0 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.product-detail-image {
+    max-width: 100%;
+    max-height: 320px;
+    width: auto;
+    object-fit: contain;
+}
+
+.product-info {
+    flex: 0 0 auto;
+    width: 60%;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    background: white;
+    border-radius: 0 24px 24px 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+.product-name {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f59e0b;
+    margin-bottom: 18px;
+}
+
+.product-price {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0b1220;
+    margin-bottom: 24px;
+}
+
+.product-description {
+    color: #374151;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.product-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.btn-tokopedia, .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.btn-tokopedia {
+    background: #00b14f;
+    color: white;
+}
+
+.btn-whatsapp {
+    background: #25D366;
+    color: white;
+}
+
+.btn-tokopedia:hover, .btn-whatsapp:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .product-card { flex-direction: column; }
+    .product-image-wrapper { order: -1; }
+    .product-info { padding: 24px; }
+}
+
+/* remove old unused styles by overriding */
+.product-detail, .product-card-detail, .product-image-column, .product-info-column,
+.product-header, .product-title, .product-rating-full, .product-pricing,
+.product-description-section, .product-specs, .product-guarantee,
+.btn-add, .btn-buy, .btn-whatsapp.old, .btn-tokopedia.old {
+    display: none !important;
+}
+
+/* ensure our product-page back link style takes precedence */
+.product-page .back-link {
+    position: absolute !important;
+    top: 24px;
+    left: 24px;
+    margin-bottom: 0;
+    background: linear-gradient(90deg,#7c3aed,#a78bfa);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 28px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
 
 .follow-text h2 {
     font-size: 42px;
@@ -747,7 +903,8 @@ body {
     left: 0;
     right: 0;
     height: 60px;
-    background: linear-gradient(to bottom, #fb923c 0%, #fb923c 50%, #fbbf24 100%);
+    /* fade from best section final color to next section's starting color */
+    background: linear-gradient(to bottom, #fb923c 0%, #fb923c 50%, #fed7aa 100%);
     pointer-events: none;
 }
 
@@ -848,6 +1005,7 @@ body {
     left: 0;
     right: 0;
     height: 60px;
+    /* smooth to testimonial background color */
     background: linear-gradient(to bottom, #fbbf24 0%, #fbbf24 50%, #fca5a5 100%);
     pointer-events: none;
 }
@@ -1163,22 +1321,22 @@ body {
     align-items: center;
     gap: 8px;
     padding: 12px 24px;
-    background: white;
-    color: #667eea;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
     border-radius: 50px;
     text-decoration: none;
     font-weight: 600;
     margin-bottom: 35px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 5px 15px rgba(102,126,234,0.2);
     transition: all 0.3s ease;
     font-size: 15px;
 }
 
 .back-link:hover {
-    background: #667eea;
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
     color: white;
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(102,126,234,0.3);
+    box-shadow: 0 8px 25px rgba(102,126,234,0.4);
 }
 
 .product-detail-grid {
@@ -1222,12 +1380,12 @@ body {
 }
 
 .badge-trending {
-    background: #fef3c7;
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
     color: #d97706;
 }
 
 .badge-quality {
-    background: #d1fae5;
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
     color: #059669;
 }
 

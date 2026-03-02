@@ -16,7 +16,12 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Product;
 
 Route::get('/', function () {
-    $topProducts = Product::orderBy('created_at','desc')->take(3)->get();
+    // show best products first if any, otherwise latest
+    // Only show products explicitly marked as best. Do not fall back to latest products.
+    $topProducts = Product::where('is_best', true)
+                    ->orderBy('updated_at','desc')
+                    ->take(3)
+                    ->get();
     $products = Product::orderBy('created_at','desc')->get();
     return view('welcome', compact('topProducts','products'));
 });
